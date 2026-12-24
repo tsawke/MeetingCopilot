@@ -1,0 +1,35 @@
+Meeting Copilot benchmark
+Original Mandarin baseline · 22 November 2026 · Windows 11
+
+The three prerecorded Microsoft Huihui samples were played through the ATR2500x USB headphone output with the application microphone disabled. The RTX 5070 Ti Laptop GPU ran faster-whisper large-v3-turbo in half precision. A warmed Ollama service ran Gemma 3 4B. The upstream base was a4d21eb24fd3cee1e847e611fe39b02919938781.
+
+Original 1.5-second trigger setting, warm model
+Sample               Speech start to first subtitle   Speech end to last subtitle   Speech end to next card   Model request
+Friday project update             2.74 s                          0.82 s                     3.86 s                  1.55 s
+Implementation choice            2.54 s                          0.56 s                     7.79 s                  1.31 s
+Action-item follow-up             2.60 s                          0.52 s                     7.05 s                  1.73 s
+
+The next card is the first one painted after the last speech frame. The median was 7.05 seconds. The last two samples produced an early card during speech. Their next cards waited 6.04 and 7.96 seconds in the browser. The original UI held each previous card for ten seconds. The second reply began before the last transcript segment arrived and the third was already generated before that segment arrived.
+
+The choice transcript matched the fixture. The project-update transcript confused the Mandarin classifiers in “which two results,” and the follow-up transcript contained an extra negative syllable. One reply misread a choice between implementations as a question about the delivery date.
+
+At the original 3.4-second trigger setting with the same prompt, the project-update sample displayed a card after 5.66 seconds. The other two showed no reply during the observation window. One earlier run with a stricter prompt showed no reply on its first two samples and ended before playback of the third sample.
+
+The first Ollama warmup timed out at 30 seconds. The benchmark was repeated after loading the model separately. The capture and browser clocks were compared on the same PC by aligning a separate loopback recording with the test clip and observing subtitle and card paint in Edge.
+
+Raw results were stored locally in results\20261122-223935, results\20261122-224139, results\20261122-224842, and results\20261122-225134.
+
+
+English refactor verification · 23 November 2026
+
+The ATR2500x output was disconnected during this test. The three prerecorded Microsoft Zira samples went through CABLE Input (VB-Audio Virtual Cable) with the microphone off. The local GPU transcriber and warmed Ollama / Gemma 3 4B remained in use. The automatic reply scheduler waited for the playback voice activity to end. Automatic display used a zero-second card hold while pinning remained available.
+
+Sample                  Speech start to first subtitle   Speech end to last subtitle   Speech end to reply card
+Friday project update              2.86 s                          0.19 s                     3.21 s
+Implementation choice              2.83 s                          0.35 s                     2.74 s
+Action-item follow-up               2.64 s                          0.61 s                     3.65 s
+
+All three displayed a reply after the sample ended. The median was 3.21 seconds. A different language, playback device, and prompt were used in this run, so the measurements show the behavior of the English build in these trials. The raw loopback captures, browser timing, and live screenshots were stored locally in results\20261123-182942.
+
+The English interface was checked in Edge at 1200 px and 390 px. An OpenAI-compatible test endpoint on this PC received two requests with a fixture key. A direct local Copilot API request and a manual UI question both displayed the returned reply. The smoke test also verified event replay, translation controls, reply pinning, and the settings audio selector. The automated suite passed 42 tests.
+

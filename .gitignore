@@ -1,0 +1,6 @@
+
+# Oversized files and private credentials
+/models/faster-whisper-large-v3-turbo/model.bin
+/work/benchmark-browser/
+/work/benchmark-browser/Default/Login Data
+/work/benchmark-browser/Default/Web Data
