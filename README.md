@@ -2,6 +2,14 @@
 
 Meeting Copilot captures a selected Windows playback device, transcribes the conversation locally, and displays suggested replies. This workspace uses English for the interface and meeting reports. Speech recognition prefers English and Simplified Chinese by default and can identify other languages. Automatic replies follow the detected speech language unless you choose a fixed reply language.
 
+## Local setup
+
+This repository contains the Windows launcher, measurement tools and notes. The application runs from a separate checkout of [Masri Systems Meeting Copilot](https://github.com/masrisystems/meeting-copilot/tree/a4d21eb24fd3cee1e847e611fe39b02919938781) under `upstream/`. Review the [upstream non-commercial license](https://github.com/masrisystems/meeting-copilot/blob/a4d21eb24fd3cee1e847e611fe39b02919938781/LICENSE) before using that software.
+
+Run commands from this repository's root. Follow the upstream setup instructions and install the required Python packages in `.venv/` so that `.venv/Scripts/python.exe` can import the application. See [the tested package versions](requirements-tested.txt) for the original environment. Set `MEETING_COPILOT_CUDA_DLLS` if your NVIDIA libraries are in a different directory from the default in [the launcher](run-copilot.py).
+
+Keep credentials in `upstream/.env`. The upstream checkout, recordings, local model files, browser profiles and raw benchmark results stay on your computer.
+
 ## Start a meeting
 
 Open [Meeting Copilot](http://127.0.0.1:18765/) or start the app from PowerShell 7.
@@ -28,7 +36,7 @@ The settings apply to subsequent audio and replies and persist across restarts. 
 
 By default, faster-whisper runs on the NVIDIA GPU and Gemma 3 4B generates replies through the installed Ollama service. For a remote model, open **Settings → Connect a model API**, enter the OpenAI-compatible base URL, model ID, and provider key, then select **Use this API**. The base URL usually ends in `/v1`. On Windows, **Remember this connection on this PC** saves the connection and encrypts its key for the current Windows account. Use **Provider and model** to switch back to Ollama. The existing Gemini, Claude, OpenAI, and Grok profiles can also be enabled in advanced configuration.
 
-To control Copilot from another program, see [the local API reference](http://127.0.0.1:18765/api/docs) or `API.md`. The service listens on the local loopback address. Speech recognition and capture run locally. Selecting a remote model sends the relevant transcript and context to that provider.
+To control Copilot from another program, see [the local API reference](http://127.0.0.1:18765/api/docs) or [the interface guide](API.md). The service listens on the local loopback address. Speech recognition and capture run locally. Selecting a remote model sends the relevant transcript and context to that provider.
 
 ## Run the audio test
 
@@ -39,7 +47,4 @@ $env:PYTHONUTF8 = '1'
 ./.venv/Scripts/python.exe -u measure.py --language en --device 'CABLE Input (VB-Audio Virtual Cable)'
 ~~~
 
-The generated audio, measurements, screenshots, and source are in this workspace. The app reuses the installed Ollama service and NVIDIA libraries from the existing PyTorch environment on this PC. See `测量结果.txt` for the original measurements and the English refactor verification.
-
-The upstream base is Masri Systems Meeting Copilot at commit `a4d21eb24fd3cee1e847e611fe39b02919938781`. The upstream source-available license remains in `upstream/LICENSE`.
-
+See [the measurement summary](测量结果.txt) for the original trials and the English interface checks. The benchmark requires local audio fixtures and a configured playback device.

@@ -1,6 +1,22 @@
+# Local runtime, upstream checkout and model caches
+/.venv/
+/upstream/
+/models/
+/work/
+__pycache__/
+*.py[cod]
 
-# Oversized files and private credentials
-/models/faster-whisper-large-v3-turbo/model.bin
-/work/benchmark-browser/
-/work/benchmark-browser/Default/Login Data
-/work/benchmark-browser/Default/Web Data
+# Private captures, transcripts, browser sessions and measurements
+/test-audio/
+/results/
+/recordings/
+/transcripts/
+/knowledge_base/
+*.log
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
